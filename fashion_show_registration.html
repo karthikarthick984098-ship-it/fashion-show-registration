@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fashion Show Registration</title>
+  <style>
+    :root{--accent:#ff6f61;--bg:#f7f7fb;--card:#ffffff;--muted:#666}
+    *{box-sizing:border-box}
+    body{font-family:Inter,Segoe UI,Roboto,system-ui,Arial;background:linear-gradient(180deg,#fafafa,#f0f4ff);margin:0;padding:24px;display:flex;align-items:center;justify-content:center;min-height:100vh}
+    .card{width:100%;max-width:760px;background:var(--card);border-radius:14px;box-shadow:0 10px 30px rgba(32,40,60,0.08);overflow:hidden}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:24px;padding:28px}
+    @media(max-width:880px){.hero{grid-template-columns:1fr;padding:20px} .left{order:2}}
+    .left{padding:12px 6px}
+    h1{margin:0;font-size:24px}
+    p.lead{color:var(--muted);margin:8px 0 18px}
+    .features{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+    .chip{background:#f3f6ff;padding:8px 10px;border-radius:999px;font-size:13px;color:#0e3b94}
+    form{background:linear-gradient(180deg,#ffffff,#fbfbff);padding:20px;border-radius:10px}
+    label{display:block;font-size:13px;margin-bottom:8px;color:#333}
+    .row{display:flex;gap:10px}
+    .col{flex:1}
+    input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #e6e9f2;font-size:14px}
+    textarea{min-height:80px;resize:vertical}
+    .small{font-size:12px;color:var(--muted);margin-top:6px}
+    .actions{display:flex;gap:10px;align-items:center;margin-top:14px}
+    button{background:var(--accent);color:#fff;padding:11px 16px;border-radius:10px;border:0;font-weight:600;cursor:pointer}
+    .secondary{background:#fff;border:1px solid #e6e9f2;color:#333}
+    .success{padding:12px;background:#e6ffef;border:1px solid #b9f0d0;color:#0a6b3a;border-radius:8px;margin-top:12px}
+    .note{font-size:12px;color:#666;margin-top:10px}
+    .footer{background:#fbfbff;padding:10px 18px;border-top:1px solid #f0f2f8;font-size:13px;color:#666}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="hero">
+      <div class="left">
+        <h1>Register: Chennai Kids & Teen Fashion Show</h1>
+        <p class="lead">Join us for a colourful showcase of style & creativity. Fill the form to reserve a spot — limited entries per age group.</p>
+        <div class="features">
+          <div class="chip">Free Entry</div>
+          <div class="chip">Trophies & Certificates</div>
+          <div class="chip">3 Rounds: Ethnic, Fusion, Runway</div>
+        </div>
+
+        <p class="note">Event Date: <strong>Saturday, Nov 22, 2025</strong> &nbsp;•&nbsp; Venue: <strong>City Convention Hall, Chennai</strong></p>
+      </div>
+
+      <div class="right">
+        <!-- Replace ACTION_URL with your Formspree endpoint (https://formspree.io/f/XXXXX) OR with https://formsubmit.co/youremail@example.com -->
+        <form id="regForm" method="POST" action="https://formspree.io/f/yourFormID">
+
+          <!-- Common registration fields -->
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" placeholder="Child's full name" required />
+
+          <div class="row" style="margin-top:10px">
+            <div class="col">
+              <label for="age">Age</label>
+              <input id="age" name="age" type="text" placeholder="e.g., 13" required />
+            </div>
+            <div class="col">
+              <label for="category">Category</label>
+              <select id="category" name="category" required>
+                <option value="">-- Select --</option>
+                <option>7-9 years</option>
+                <option>10-12 years</option>
+                <option>13-15 years</option>
+                <option>16-18 years</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="email" style="margin-top:12px">Parent Email</label>
+          <input id="email" name="email" type="email" placeholder="parent@example.com" required />
+
+          <label for="phone" style="margin-top:12px">Phone number</label>
+          <input id="phone" name="phone" type="tel" placeholder="+91 98xxxx..." required />
+
+          <label for="school" style="margin-top:12px">School / Organization</label>
+          <input id="school" name="school" type="text" placeholder="School name (optional)" />
+
+          <label for="notes" style="margin-top:12px">Special requests / Outfit details</label>
+          <textarea id="notes" name="notes" placeholder="Tell us anything we should know (allergies, mobility, outfit size)"></textarea>
+
+          <!-- Hidden input to identify form source (helpful in email subject) -->
+          <input type="hidden" name="_subject" value="New Fashion Show Registration" />
+
+          <div class="actions">
+            <button type="submit">Submit Registration</button>
+            <button type="button" class="secondary" id="clearBtn">Clear</button>
+          </div>
+
+          <div id="msg" style="display:none" class="success">Thanks — we received your registration. Check your email for confirmation.</div>
+          <p class="small">By submitting you agree to our event terms. Contact: +91 74013 78028</p>
+
+        </form>
+      </div>
+    </div>
+
+    <div class="footer">Pro tip: To use this form with Formspree — sign up at Formspree, create a form and replace the form <code>action</code> with the provided endpoint (example: <code>https://formspree.io/f/mayvlrjd</code>).</div>
+  </div>
+
+  <script>
+    (function(){
+      const form = document.getElementById('regForm');
+      const msg = document.getElementById('msg');
+      const clearBtn = document.getElementById('clearBtn');
+
+      // Ajax submit so we can show success message without leaving page.
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const action = form.getAttribute('action');
+        if(!action || action.includes('yourFormID')){
+          alert('Please replace the form ACTION URL with your Formspree or Formsubmit endpoint before publishing. See instructions in the footer.');
+          return;
+        }
+
+        const data = new FormData(form);
+        fetch(action, {method: 'POST', body: data, headers: {'Accept':'application/json'}})
+          .then(response => {
+            if(response.ok){
+              msg.style.display='block';
+              form.reset();
+            } else return response.json().then(err => Promise.reject(err));
+          })
+          .catch(err => {
+            alert('Submission failed — please check the endpoint or try again.');
+            console.error(err);
+          });
+      });
+
+      clearBtn.addEventListener('click', ()=> form.reset());
+    })();
+  </script>
+</body>
+</html>
